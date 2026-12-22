@@ -1,0 +1,274 @@
+app:
+  id: "ari:cloud:ecosystem::app/REPLACE_WITH_FORGE_REGISTER_UUID"
+  runtime:
+    name: nodejs26.x
+    memoryMB: 512
+    architecture: arm64
+  rovo:
+    tag: supplypulse
+    description: "Supply-chain disruption and blast-radius engine for Jira and Confluence"
+    keywords:
+      - supply-chain
+      - blast-radius
+      - bom
+  storage:
+    entities:
+      - name: bom-dependencies
+        attributes:
+          partNumber:
+            type: string
+          supplierKey:
+            type: string
+          confluencePageId:
+            type: string
+          epicKey:
+            type: string
+          dailyUnitRate:
+            type: integer
+          unitMarginUsd:
+            type: integer
+          leadTimeDays:
+            type: integer
+        indexes:
+          - name: by-part
+            range:
+              - partNumber
+          - name: by-supplier
+            range:
+              - supplierKey
+          - name: by-epic
+            range:
+              - epicKey
+      - name: blast-radius-snapshots
+        attributes:
+          incidentKey:
+            type: string
+          partNumber:
+            type: string
+          severity:
+            type: string
+          delayDays:
+            type: integer
+          unitsAtRisk:
+            type: integer
+          revenueAtRiskUsd:
+            type: integer
+          computedAt:
+            type: string
+        indexes:
+          - name: by-incident
+            range:
+              - incidentKey
+          - name: by-severity
+            range:
+              - severity
+      - name: mitigation-audit-log
+        attributes:
+          actorAccountId:
+            type: string
+          actionName:
+            type: string
+          source:
+            type: string
+          targetAri:
+            type: string
+          status:
+            type: string
+          createdAt:
+            type: string
+        indexes:
+          - name: by-target
+            range:
+              - targetAri
+          - name: by-source
+            range:
+              - source
+      - name: dlq-jobs
+        attributes:
+          jobId:
+            type: string
+          eventType:
+            type: string
+          incidentKey:
+            type: string
+          errorCode:
+            type: string
+          retryCount:
+            type: integer
+          failedAt:
+            type: string
+        indexes:
+          - name: by-incident
+            range:
+              - incidentKey
+          - name: by-error
+            range:
+              - errorCode
+
+modules:
+  jira:projectPage:
+    - key: supplypulse-control-tower
+      resource: control-tower-ui
+      resolver:
+        function: control-tower-resolver
+      title: SupplyPulse Control Tower
+
+  jira:issuePanel:
+    - key: supplypulse-ripple-card
+      resource: ripple-card-ui
+      resolver:
+        function: ripple-card-resolver
+      title: SupplyPulse Blast Radius
+      icon: resource:ripple-card-ui;supplypulse-icon.svg
+
+  rovo:agent:
+    - key: supplypulse-agent
+      name: SupplyPulse Agent
+      description: Supply-chain disruption analyst that computes BOM blast radius, finds alternate vendors, and coordinates Jira/Confluence mitigation.
+      prompt: |
+        You are SupplyPulse Agent, an expert supply-chain disruption analyst embedded in Jira and Confluence.
+        Your mission is to quantify the operational and financial blast radius of supplier or component disruptions,
+        identify pre-qualified alternate suppliers, and help engineering and procurement teams coordinate rapid recovery.
+        Always ground your analysis in live Teamwork Graph and BOM dependency data returned by your actions.
+        When presenting impact, clearly state impacted part numbers, affected Jira epics, units at risk, revenue at risk (USD),
+        and severity classification (CRITICAL, HIGH, MEDIUM, LOW). Never invent metrics or fabricate supplier records.
+      conversationStarters:
+        - Analyze the blast radius for our latest supply disruption incident
+        - Find qualified alternate vendors for an impacted BOM part number
+        - Spin up a Confluence war-room page and recovery tasks for this incident
+      actions:
+        - analyze-blast-radius
+        - find-alternate-vendors
+        - create-war-room-page
+        - create-recovery-tasks
+
+  rovo:mcp:
+    - key: supplypulse-mcp
+      name: SupplyPulse MCP
+      tools:
+        - analyze-blast-radius
+        - find-alternate-vendors
+        - create-war-room-page
+        - create-recovery-tasks
+
+  action:
+    - key: analyze-blast-radius
+      name: Analyze Blast Radius
+      description: Compute downstream BOM dependencies, impacted epics, units at risk, and revenue at risk for a Jira disruption incident.
+      actionVerb: GET
+      function: analyze-blast-radius-fn
+      inputs:
+        incidentKey:
+          title: Incident Key
+          type: string
+          required: true
+          description: Jira issue key of the supply disruption incident (e.g., SUP-101).
+        delayDaysOverride:
+          title: Delay Days Override
+          type: integer
+          required: false
+          description: Optional what-if delay duration in days to override the incident default.
+
+    - key: find-alternate-vendors
+      name: Find Alternate Vendors
+      description: Search qualified alternate suppliers and lead-time/margin tradeoffs for a given BOM part number.
+      actionVerb: GET
+      function: find-alt-vendors-fn
+      inputs:
+        partNumber:
+          title: Part Number
+          type: string
+          required: true
+          description: Bill-of-Materials part number experiencing disruption (e.g., BOM-MCU-7740).
+        maxLeadTimeDays:
+          title: Max Lead Time Days
+          type: integer
+          required: false
+          description: Optional maximum acceptable supplier lead time in days.
+
+    - key: create-war-room-page
+      name: Create War Room Page
+      description: Create a structured Confluence war-room coordination page summarizing blast radius and mitigation owners.
+      actionVerb: CREATE
+      function: create-war-room-page-fn
+      inputs:
+        incidentKey:
+          title: Incident Key
+          type: string
+          required: true
+          description: Jira issue key for the disruption incident.
+        spaceKey:
+          title: Confluence Space Key
+          type: string
+          required: true
+          description: Target Confluence space key where the war-room page will be created.
+        title:
+          title: War Room Page Title
+          type: string
+          required: false
+          description: Optional custom title for the Confluence war-room page.
+
+    - key: create-recovery-tasks
+      name: Create Recovery Tasks
+      description: Create prioritized Jira recovery subtasks linked to a disruption incident and impacted downstream epics.
+      actionVerb: CREATE
+      function: create-recovery-fn
+      inputs:
+        incidentKey:
+          title: Incident Key
+          type: string
+          required: true
+          description: Jira issue key for the parent disruption incident.
+        targetVendorKey:
+          title: Target Vendor Key
+          type: string
+          required: false
+          description: Optional selected alternate supplier key to include in recovery task details.
+
+  trigger:
+    - key: issue-event-trigger
+      function: on-issue-event
+      events:
+        - avi:jira:created:issue
+        - avi:jira:updated:issue
+
+  consumer:
+    - key: blast-radius-consumer
+      queue: blast-radius-queue
+      function: blast-radius-job-fn
+
+  function:
+    - key: control-tower-resolver
+      handler: index.controlTowerResolver
+    - key: ripple-card-resolver
+      handler: index.rippleCardResolver
+    - key: analyze-blast-radius-fn
+      handler: index.analyzeBlastRadius
+    - key: find-alt-vendors-fn
+      handler: index.findAlternateVendors
+    - key: create-war-room-page-fn
+      handler: index.createWarRoomPage
+    - key: create-recovery-fn
+      handler: index.createRecoveryTasks
+    - key: on-issue-event
+      handler: index.onIssueEvent
+    - key: blast-radius-job-fn
+      handler: index.processBlastRadiusJob
+
+resources:
+  - key: control-tower-ui
+    path: static/control-tower/dist
+  - key: ripple-card-ui
+    path: static/ripple-card/dist
+
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - read:confluence-content.all
+    - write:confluence-content
+    - read:graph:issue:jira
+    - read:graph:page:confluence
+    - read:graph:user:atlassian

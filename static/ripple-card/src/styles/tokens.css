@@ -1,0 +1,107 @@
+:root {
+  color-scheme: light;
+
+  --rc-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+    "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  --rc-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+
+  /* Stripe / Ramp / Atlassian Light-First Palette */
+  --rc-bg: #f4f6f9;
+  --rc-bg-subtle: #f8fafc;
+  --rc-surface: #ffffff;
+  --rc-surface-hovered: #f8fafc;
+  --rc-selected-bg: #eff6ff;
+
+  --rc-border: #e2e8f0;
+  --rc-border-subtle: #eef2f6;
+  --rc-border-bold: #cbd5e1;
+
+  --rc-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
+
+  --rc-text: #0f172a;
+  --rc-text-subtle: #475569;
+  --rc-text-subtlest: #64748b;
+  --rc-text-inverse: #ffffff;
+
+  --rc-accent: #2563eb;
+  --rc-accent-hover: #1d4ed8;
+  --rc-accent-bg: #eff6ff;
+  --rc-accent-border: #bfdbfe;
+  --rc-accent-text: #1d4ed8;
+
+  --rc-critical: #dc2626;
+  --rc-critical-bg: #fef2f2;
+  --rc-critical-border: #fecaca;
+
+  --rc-high: #d97706;
+  --rc-high-text: #b45309;
+  --rc-high-bg: #fffbeb;
+  --rc-high-border: #fde68a;
+
+  --rc-medium: #2563eb;
+  --rc-medium-bg: #eff6ff;
+  --rc-medium-border: #bfdbfe;
+
+  --rc-low: #059669;
+  --rc-low-text: #047857;
+  --rc-low-bg: #ecfdf5;
+  --rc-low-border: #a7f3d0;
+
+  --rc-neutral: #475569;
+  --rc-neutral-bg: #f1f5f9;
+
+  --rc-skeleton-bg: #e2e8f0;
+  --rc-focus-ring: #2563eb;
+}
+
+[data-color-mode="dark"] {
+  color-scheme: dark;
+
+  --rc-bg: #0f172a;
+  --rc-bg-subtle: #0b1120;
+  --rc-surface: #1e293b;
+  --rc-surface-hovered: #263348;
+  --rc-selected-bg: #172554;
+
+  --rc-border: #334155;
+  --rc-border-subtle: #283548;
+  --rc-border-bold: #475569;
+
+  --rc-card-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+
+  --rc-text: #f8fafc;
+  --rc-text-subtle: #cbd5e1;
+  --rc-text-subtlest: #94a3b8;
+  --rc-text-inverse: #ffffff;
+
+  --rc-accent: #3b82f6;
+  --rc-accent-hover: #2563eb;
+  --rc-accent-bg: rgba(37, 99, 235, 0.18);
+  --rc-accent-border: rgba(96, 165, 250, 0.4);
+  --rc-accent-text: #60a5fa;
+
+  --rc-critical: #f87171;
+  --rc-critical-bg: rgba(220, 38, 38, 0.16);
+  --rc-critical-border: rgba(248, 113, 113, 0.4);
+
+  --rc-high: #fbbf24;
+  --rc-high-text: #fbbf24;
+  --rc-high-bg: rgba(217, 119, 6, 0.16);
+  --rc-high-border: rgba(251, 191, 36, 0.4);
+
+  --rc-medium: #60a5fa;
+  --rc-medium-bg: rgba(37, 99, 235, 0.16);
+  --rc-medium-border: rgba(96, 165, 250, 0.4);
+
+  --rc-low: #34d399;
+  --rc-low-text: #34d399;
+  --rc-low-bg: rgba(5, 150, 105, 0.16);
+  --rc-low-border: rgba(52, 211, 153, 0.4);
+
+  --rc-neutral: #cbd5e1;
+  --rc-neutral-bg: #263348;
+
+  --rc-skeleton-bg: #263348;
+  --rc-focus-ring: #60a5fa;
+}
