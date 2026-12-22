@@ -5,6 +5,7 @@ static/*/node_modules/
 # Build outputs
 dist/
 build/
+.forge-build/
 static/*/dist/
 static/*/build/
 .vite/

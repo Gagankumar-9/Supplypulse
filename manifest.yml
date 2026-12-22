@@ -1,12 +1,12 @@
 app:
-  id: "ari:cloud:ecosystem::app/REPLACE_WITH_FORGE_REGISTER_UUID"
+  id: ari:cloud:ecosystem::app/1fcb3382-f960-4d50-b49d-fd8557b061fe
   runtime:
     name: nodejs26.x
     memoryMB: 512
     architecture: arm64
   rovo:
-    tag: supplypulse
-    description: "Supply-chain disruption and blast-radius engine for Jira and Confluence"
+    tag: spulse
+    description: Supply-chain disruption and blast-radius engine for Jira and Confluence
     keywords:
       - supply-chain
       - blast-radius
@@ -124,7 +124,8 @@ modules:
   rovo:agent:
     - key: supplypulse-agent
       name: SupplyPulse Agent
-      description: Supply-chain disruption analyst that computes BOM blast radius, finds alternate vendors, and coordinates Jira/Confluence mitigation.
+      description: Supply-chain disruption analyst that computes BOM blast radius,
+        finds alternate vendors, and coordinates Jira/Confluence mitigation.
       prompt: |
         You are SupplyPulse Agent, an expert supply-chain disruption analyst embedded in Jira and Confluence.
         Your mission is to quantify the operational and financial blast radius of supplier or component disruptions,
@@ -167,7 +168,8 @@ modules:
           title: Delay Days Override
           type: integer
           required: false
-          description: Optional what-if delay duration in days to override the incident default.
+          description: Optional what-if delay duration in days to override the incident
+            default.
 
     - key: find-alternate-vendors
       name: Find Alternate Vendors
@@ -179,7 +181,8 @@ modules:
           title: Part Number
           type: string
           required: true
-          description: Bill-of-Materials part number experiencing disruption (e.g., BOM-MCU-7740).
+          description: Bill-of-Materials part number experiencing disruption (e.g.,
+            BOM-MCU-7740).
         maxLeadTimeDays:
           title: Max Lead Time Days
           type: integer
@@ -223,7 +226,8 @@ modules:
           title: Target Vendor Key
           type: string
           required: false
-          description: Optional selected alternate supplier key to include in recovery task details.
+          description: Optional selected alternate supplier key to include in recovery
+            task details.
 
   trigger:
     - key: issue-event-trigger

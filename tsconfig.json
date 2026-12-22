@@ -17,7 +17,8 @@
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "noEmit": true,
+    "noEmit": false,
+    "outDir": ".forge-build",
     "rootDir": ".",
     "baseUrl": "."
   },
