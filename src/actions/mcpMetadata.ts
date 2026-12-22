@@ -35,7 +35,7 @@ export interface McpToolContract {
 export const MCP_SERVER_METADATA = {
   serverKey: 'supplypulse-mcp',
   serverName: 'SupplyPulse MCP',
-  rovoTag: 'supplypulse',
+  rovoTag: 'spulse',
   endpointTemplate: 'https://mcp.atlassian.com/forge/<app-uuid>',
   authModel: 'OAuth 2.0 / api.asUser() Zero-Trust Pass-Through',
   zeroExternalEgress: true,

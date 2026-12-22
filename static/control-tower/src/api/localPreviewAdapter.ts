@@ -1686,7 +1686,7 @@ export function invokeLocalPreview<T>(
       server: {
         serverKey: 'supplypulse-mcp',
         serverName: 'SupplyPulse MCP',
-        rovoTag: 'supplypulse',
+        rovoTag: 'spulse',
         endpointTemplate: buildPreviewMcpEndpoint('<app-uuid>'),
         authModel: 'OAuth 2.0 / api.asUser() Zero-Trust Pass-Through',
         zeroExternalEgress: true,

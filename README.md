@@ -32,10 +32,10 @@ When an upstream battery shipment stalls at port or a foundry places wafers on h
           +--------------------------+--------------------------+
           v                                                     v
    Graph Service (src/graph)                           Deterministic Engines (src/engine)
-   - Tenant+Actor ScopedTtlCache (60s / 200)           - Critical-Path Blast-Radius Math
-   - Teamwork Graph parameterized customQuery          - Read-Only What-If & Partial-Capacity ROI
-   - 3-State Circuit Breaker (403 fails closed)        - ReDoS-free Confluence AVL Parser
-   - Automatic Jira + Confluence REST Fallback         - XML-Escaped War Room & Recovery Tasks
+- Tenant+Actor ScopedTtlCache (60s / 200)           - Critical-Path Blast-Radius Math
+- Teamwork Graph parameterized customQuery          - Read-Only What-If & Partial-Capacity ROI
+- 3-State Circuit Breaker (403 fails closed)        - ReDoS-free Confluence AVL Parser
+- Automatic Jira + Confluence REST Fallback         - XML-Escaped War Room & Recovery Tasks
           |                                                     |
           +--------------------------+--------------------------+
                                      v
@@ -104,9 +104,10 @@ npm --prefix static/ripple-card run dev -- --port 5174
 
 Follow [docs/DEPLOYMENT_RUNBOOK.md](docs/DEPLOYMENT_RUNBOOK.md) for live Atlassian Forge registration and installation (`forge register` -> `forge deploy` -> `forge install` -> `node scripts/preflight.mjs --strict-deploy`).
 
-- **Atlassian Rovo MCP Server Endpoint Pattern:** `https://mcp.atlassian.com/forge/<app-uuid>`
-- **GitHub Repository URL:** Record the published public repository URL here upon Codegeist / Devpost release submission.
-- **3-Minute Demo Video URL:** Record the published walkthrough captured from `docs/DEMO_VIDEO_SCRIPT.md` upon release upload.
+- **Atlassian Rovo MCP Server Endpoint Pattern:** `https://mcp.atlassian.com/forge/<app-uuid>` (Live: `https://mcp.atlassian.com/forge/1fcb3382-f960-4d50-b49d-fd8557b061fe`)
+- **Atlassian Forge Installation Link (Jira + Confluence):** [Install SupplyPulse on Atlassian](https://developer.atlassian.com/console/install/1fcb3382-f960-4d50-b49d-fd8557b061fe?signature=AYABeCgrynODGB3RajXumjAIJuQAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbQzG9DF%2F3Ya3AX7mdMYLAQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDNidTCPqmDly%2FKf8QQIBEIA7A8HYzGWNo91AIL%2B6yNKQDmEn39e%2FM2L0OBOLfvjBq3eAK0RErNtusGMy%2BtkGfcOEavQ8yK2M8zw%2BU%2FcAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGHaswS6aFuT9yX9AL%2BbFxjAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMJAJ%2FBH9UhwCGPf6bAgEQgDue9VNCLKZz0pMVSaGyMy4LCyejgbcY8tufPNSrm%2B0lAN6yIYImWrKMLePvJ60g1ykAiuywHwoFx4ZYFgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAaCjmsJo3lc7rjMQXiwwTL4AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAyN5vgskpvQtGs8SrQCARCAO6GtNKRUo5MMuNGcSc720pbh0%2Bj1ANeb7w2e8XOIZ74vzscOI%2BXH%2F2xwYtCqblvLPmbCp96Mw9vc8E8UAgAAAAAMAAAQAAAAAAAAAAAAAAAAABgu%2FZAnplBu%2FQ%2F5RMLYGKH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJUMe8lZ4ox7BkCdeG0%2B11SkJ6FvRTXU%2B5HlIK5uU8K1lcjqb7tXYNZIFdzvnVHGoG%2BF3MpTq2GoQt3%2BEbFTCcFt3c%3D&product=confluence&product=jira)
+- **GitHub Repository URL:** [https://github.com/Gagankumar-9/Supplypulse](https://github.com/Gagankumar-9/Supplypulse)
+- **3-Minute Demo Video URL:** [https://youtu.be/bKxUNV1kUzY](https://youtu.be/bKxUNV1kUzY)
 
 ---
 
